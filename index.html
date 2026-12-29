@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alliance AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Tahoma, sans-serif;
+            background: #10131a;
+            color: white;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            background: #1b202b;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        #chat {
+            padding: 20px;
+            height: 65vh;
+            overflow-y: auto;
+        }
+
+        .message {
+            background: #242b38;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 12px;
+            max-width: 80%;
+        }
+
+        .user {
+            background: #2257a5;
+            margin-right: auto;
+        }
+
+        .bot {
+            background: #242b38;
+            margin-left: auto;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            background: #242b38;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #3478f6;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🤖 Alliance AI</header>
+
+<div id="chat">
+    <div class="message bot">
+        سلام! من الاینس هستم. چطور می‌تونم کمکت کنم؟
+    </div>
+</div>
+
+<div class="input-area">
+    <input id="message" placeholder="پیامت رو بنویس..." />
+    <button onclick="sendMessage()">ارسال</button>
+</div>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById("message");
+        const chat = document.getElementById("chat");
+
+        if (input.value.trim() === "") return;
+
+        const userMessage = document.createElement("div");
+        userMessage.className = "message user";
+        userMessage.textContent = input.value;
+
+        chat.appendChild(userMessage);
+
+        input.value = "";
+        chat.scrollTop = chat.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
